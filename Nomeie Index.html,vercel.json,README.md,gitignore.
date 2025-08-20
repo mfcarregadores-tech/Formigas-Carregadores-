@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formiga's Carregadores</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #111; color: #eee; }
+    header { background: #222; padding: 1rem; text-align: center; }
+    header h1 { margin: 0; color: #f0c419; }
+    section { padding: 2rem; }
+    h2 { color: #f0c419; }
+    footer { background: #222; padding: 1rem; text-align: center; font-size: 0.9rem; }
+    /* galeria */
+    .gallery, .files { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .gallery img { max-width: 200px; border-radius: 8px; }
+    /* botão whatsapp */
+    .whatsapp-float {
+      position: fixed; width: 60px; height: 60px;
+      bottom: 20px; right: 20px;
+      background-color: #25d366; color: #fff;
+      border-radius: 50%; text-align: center;
+      font-size: 30px; line-height: 60px;
+      box-shadow: 2px 2px 3px #999;
+      z-index: 100;
+    }
+    .whatsapp-float:hover { background-color: #1ebe5d; }
+    a { color: #f0c419; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Formiga's Carregadores</h1>
+    <p>Profissionais em carga e descarga de equipamentos</p>
+  </header>
+
+  <section>
+    <h2>Quem Somos</h2>
+    <p>Equipe especializada em carregamento e descarregamento de equipamentos para eventos e shows em <b>Guarujá - SP</b>. 
+    Segurança, agilidade e confiança no seu serviço!</p>
+  </section>
+
+  <section>
+    <h2>Galeria de Trabalhos</h2>
+    <input type="file" id="photoUpload" accept="image/*" multiple>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section>
+    <h2>Arquivos de Trabalhos</h2>
+    <input type="file" id="fileUpload" multiple>
+    <div class="files" id="files"></div>
+  </section>
+
+  <footer>
+    📞 (13) 98866-6867 | 
+    📧 <a href="mailto:mfcarregadores@gmail.com">mfcarregadores@gmail.com</a> | 
+    📍 Guarujá - SP | 
+    <a href="https://instagram.com/Team_Formigas" target="_blank">@Team_Formigas</a>
+  </footer>
+
+  <a href="https://wa.me/5513988666867?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20Formiga's%20Carregadores!"
+     class="whatsapp-float" target="_blank">💬</a>
+
+  <script>
+    // salvar galeria no navegador
+    const gallery = document.getElementById("gallery");
+    const filesDiv = document.getElementById("files");
+
+    document.getElementById("photoUpload").addEventListener("change", e => {
+      for (let file of e.target.files) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = document.createElement("img");
+          img.src = ev.target.result;
+          gallery.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("fileUpload").addEventListener("change", e => {
+      for (let file of e.target.files) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = file.name;
+        link.textContent = file.name;
+        filesDiv.appendChild(link);
+        filesDiv.appendChild(document.createElement("br"));
+      }
+    });
+  </script>
+</body>
+</html>
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+}
+# Formiga's Carregadores 🚚💪
+
+Site oficial da equipe **Formiga's Carregadores**, especializada em carga e descarga de equipamentos de som e luz para eventos e shows em **Guarujá - SP**.
+
+## Contatos
+- 📞 (13) 98866-6867  
+- 📧 mfcarregadores@gmail.com  
+- 📍 Guarujá - SP  
+- 📸 Instagram: [@Team_Formigas](https://instagram.com/Team_Formigas)
+
+## Acesse o site
+👉 (link será gerado após deploy no Vercel)
+node_modules
+.DS_Store
